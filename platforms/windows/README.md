@@ -61,6 +61,30 @@ cmake -S . -B build\windows -G "Visual Studio 17 2022" -A x64 `
 cmake --build build\windows --config Release
 ```
 
+## Cross-building on Linux with MinGW-w64 (static or dynamic)
+
+You can build Windows x64 binaries from Linux without Visual Studio. The script
+downloads the official SDL2 mingw dev packages, cross-compiles OpenSSL 3, and
+produces two portable zips:
+
+- `YaMusicCpp-Windows-static.zip` — one self-contained `yamusic-gui.exe`
+  (SDL2, SDL2_mixer, SDL2_image, OpenSSL and the C++ runtime linked statically;
+  only standard Windows system DLLs are needed).
+- `YaMusicCpp-Windows-dynamic.zip` — smaller `.exe` plus the 8 bundled SDL2,
+  OpenSSL and MinGW runtime DLLs.
+
+```sh
+sudo apt install g++-mingw-w64-x86-64-posix cmake perl make curl python3
+platforms/windows/build-mingw.sh           # both variants
+platforms/windows/build-mingw.sh --static  # or just one
+platforms/windows/build-mingw.sh --dynamic
+```
+
+Downloaded dependencies are cached in `YAM_MINGW_DEPS` (default
+`~/.cache/yamusic-mingw`), so subsequent builds are fast. The CMake toolchain
+is `platforms/windows/mingw-toolchain.cmake` (`-DYAM_MINGW=ON`,
+`-DYAM_STATIC=ON|OFF`).
+
 ## Running
 
 Double-click `yamusic-gui.exe` from the staged folder so it finds `assets\`

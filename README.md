@@ -173,6 +173,15 @@ one-time vcpkg dependency install, manual CMake options and the staged portable
 folder (`platforms/windows/dist/YaMusicCpp-Windows/`, with bundled
 `assets/cacert.pem` and font).
 
+Windows binaries can also be cross-built from Linux with MinGW-w64:
+
+```sh
+platforms/windows/build-mingw.sh   # static + dynamic portable zips
+```
+
+This produces `YaMusicCpp-Windows-static.zip` (single self-contained `.exe`)
+and `YaMusicCpp-Windows-dynamic.zip` (`.exe` + bundled SDL2/OpenSSL/MinGW DLLs).
+
 ### PlayStation 5
 
 The PS5 build cross-compiles the same C++ GUI with Clang 18 for
