@@ -1,0 +1,5 @@
+version: 1
+bundleID: com.yamusic.cpp.ios
+product: YaMusicIOS
+infoPath: Info.plist
+iconPath: icon.png

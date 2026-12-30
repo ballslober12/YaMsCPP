@@ -1,0 +1,27 @@
+# Build outputs and local toolchains
+/build/
+/build-*/
+/platforms/ps5/build/
+/platforms/ps5/dist/
+/platforms/ps5/__pycache__/
+/platforms/ps5-native-app-boilerplate/
+/platforms/windows/dist/
+/platforms/windows/build/
+/platforms/ios/.build/
+/platforms/ios/.deps/
+/platforms/ios/jailbreak/.build/
+/platforms/ios/jailbreak/dist/
+/platforms/ios/jailbreak/entitlements.plist
+/yandex-music-api/
+/node_test
+
+# Local caches and credentials
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.log
+.env
+.netrc
+.DS_Store

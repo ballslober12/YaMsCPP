@@ -1,0 +1,7 @@
+{
+    global:
+        _start;
+        catchReturnFromMain;
+    local:
+        *;
+};
